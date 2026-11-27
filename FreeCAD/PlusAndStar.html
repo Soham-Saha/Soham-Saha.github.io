@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Idea3</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+        <meta name="generator" content="FreeCAD 1.1.3">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background: #ffffff; /* Old browsers */
+                background: -moz-linear-gradient(top, #e3e9fc 0%, #ffffff 70%, #e2dab3 100%); /* FF3.6-15 */
+                background: -webkit-linear-gradient(top, #e3e9fc 0%,#ffffff 70%,#e2dab3 100%); /* Chrome10-25, Safari5.1-6 */
+                background: linear-gradient(to bottom, #e3e9fc 0%,#ffffff 70%,#e2dab3 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+                width: 100vw;
+                height: 100vh;
+            }
+            canvas { display: block; }
+            #mainCanvas {
+                width: 100%;
+                height: 100%;
+            }
+            #arrowCanvas  {
+                position: absolute;
+                left: 0px;
+                bottom: 0px;
+                width: 150px;
+                height: 150px;
+                z-index: 100;
+            }
+            select { width: 170px; }
+        </style>
+    </head>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+            }
+        }
+    </script>
+    <body>
+        <canvas id="mainCanvas"></canvas>
+        <canvas id="arrowCanvas"></canvas>
+        <script type="module">
+            // Direct from mrdoob: https://www.jsdelivr.com/package/npm/three
+            import * as THREE from 'three'
+            import { OrbitControls } from     'three/addons/controls/OrbitControls.js';
+            import { GUI } from               'three/addons/libs/lil-gui.module.min.js';
+            import { Line2 } from             'three/addons/lines/Line2.js';
+            import { LineMaterial } from      'three/addons/lines/LineMaterial.js';
+            import { LineGeometry } from      'three/addons/lines/LineGeometry.js';
+            import { EdgeSplitModifier } from 'three/addons/modifiers/EdgeSplitModifier.js';
+
+            const data = {"camera":{"type":"Orthographic","focalDistance":250.0,"position_x":-94.92108917236328,"position_y":-168.02622985839844,"position_z":-146.06289672851562},"file":{},"objects":[{"name":"Body","color":"#727980","opacity":1.0,"verts":"2 p|c apb/c~crb|cad p/c a wbcHd KocPdrb|cib Koc8bpb/cgb wbcNb $1c0b :)c0b0b|c>bib|cwd0b|c pib|crb>b|c awd|cibad|crbwd|cadad|cwdgb/cod0b/c>b8bocacNbbc,b~c/codHdbc,bPdocac0b1cKc0b)cScacoc8bod/cgb,bbcNb>b/c aod/c~cacocPd,bbcHdSc)c aKc1c a8boc Kgb/cpbNbbc w0b/c pPdoc K~c/cpbHdbc w0b1c $0b)c : ,Sc0b 1acPd 1Pdacebwdadebadwd KPdoc8bacoc0bSc)c :0b)c ,0bScrbad|cibwd|c /Kc0b S,bHd 1ac8b S,bNbebwdib }odgbeb>b0b }>b0b }od~ceb0b>b }~cod }0b>b SHd,b /0bKc SNb,b 18bac }gbodebibwdpb~c/c wHdbc p0b|c p0b/c $0b1c K8boc wNbbcpbgb/crbib|cNb,bbc0bKc1cHd,bbcPdacocgbod/c0b>b|c0b>b/cadwd|c~cod/c8bac 1 aSc , KPd 1ibwdebrbadeb 1Pd K ,0b : :0b ,ebadrb aKc /Nb,b SPdac 1Hd,b S~cod }adwdeb a>beb0b>b }gbod }pb~c } wHd S p aeb p a } $0b / K8b 1 wNb Spbgb }rbibeb }~cpb SHd web0b p }0b p /0b $ 18b K SNb webibrb }gbpbacPd 1wdadebocPd K)c0b :Sc0b ,ocac8b|cwdib|cadrb)cSc a1cKc aocacPdbc,bHdbc,bNb/codgb|c>b a/c>b a/cod~c|cwdad1c0b $bcHd woc8b KbcNb w/c~cpb|c a p/c a p/cgbpb|cibrbod~c },bHd S>b aeb>b a }Kc0b /ac8b 1,bNb Sodgb }wdibebocPdacSc a)c)c aSc|cadwdacPdocwdad|cod~c/c,bHdbc>b0b|c>b0b/cKc a1c,bNbbcac8bocodgb/cwdib|cbcHd,b/c~cod|c a>b/c a>b1c aKcoc8bacbcNb,b/cgbod|cibwdebrbadeb p0bebrbib 1 K8b }pbgb S wNb } p0b }pb~c S wHd 1 KPd / $0b , :0b0b p/cgbpb/c~cpb/c0b p|cibrb|c8b KocNb wbcadrb|cHd wbcPd Koc0b $1c0b :)c K 1Pd : ,0b8b 1acrbebadibebwd0b ,Sc $ /0b w SHd K 18b w SNbpb }~c peb0b p }0bpb }gbrbebibNb S,b0b /KcHd S,bPd 1acgb }od aeb>b a }>b~c }odadebwd a pebibrbebadrbebgbpb }Nb w S8b K 10b p }Hd w S~cpb }Pd K 1 a $ / a : , a , :8b 1 Kibebrb a / $Nb S wPd 1 KHd S wgb }pb aeb p a } p~c }pbadebrbac 18bwdebiboc K8b)c : aSc , a|crbib/cpbgbbc wNb|c p a/c p abc wHd/cpb~coc KPd|crbad1c $ aod }gb,b SNb>beb0b>b }0b,b SHdKc / aac 1Pdod }~cwdebad","facets":"2 a b c d b a e f b b f c g h i h j i i a g i d a k l f k f e h l k j h k m a c m c n o p g o g a o a m q o m r s o r o q t m u t q m v m n v w m x y v x v n m z u w z m A B z z B u C y x D C x B A C B C D E r F G E F q F r H F q I q t I H q J K I J I t L M J J M K L E M E G M N p O P N O o O p Q O o s R S R T S S o s S Q o U V N U N P R V U T R U f l W f n c X f W x n f Y X Z Y Z 1 Y f X Y x f 2 x Y 2 3 x D x 3 4 D 3 5 Y 6 5 2 Y 7 8 3 7 3 2 W 9 X X 9 0 W ! 9 ! # 9 ! $ % # ! % & % $ ( % & ) & Z ) ( & X 0 ) X ) Z * + 1 - + * : Y + + Y 1 : ; Y ; 6 Y / = ; ; = 6 > * ? > - * = / > = > ? 7 2 @ 2 [ @ @ ] 7 @ ^ ] _ [ 2 5 _ 2 , . _ , _ 5 ] { | ^ { ] . , { { , | } ~ 3 ~ 4 3 `ab ~ ~ab 4 3 8bb } 3bbcbbb 8dbbbcbebabfbab `fbfbcbebfbdbcb w v b H I z H z w d w b Q H w Q w d F H Q O d i O Q d S F Q : _ ; : + ) 0 : ) [ _ : [ : 0 e 0 9 e 9 k y 0 e y [ 0 y } [ @ [ }bb @ } v e b v y e C ~ } C } y N g pgb N Vgb Vhb h g Nibgbjbibjbkblb Ngblb ! hlb h Nlbgbib l h ! W l !mbibnbmblbib $ !lbob $lbhbpbgbgbpbqbhbrbpbrbsbpbrbtbsbrbubtbtbvbwbubvbtbxbgbqbjbgbxbvbxbwbvbjbxbibybzbibkbybybAbBbkbAbybCbnbibCbibzbDbnbCbEbDbCbEbFbDbAbFbBbAbGbFbFbGbDboblbHblbIbHbHbJbobHbKbJbmbLblblbLbIbmbMbLbMbNbLbMbObPbNbMbPbJbPbObKbPbJbzbLbCbzbybxbqbzbxbIbzbqbIbLbzb Pqbpb Ppb U jqb P jIbqb j #IbHbIb # %Hb # i P O i j P k 9 # k # jrbQbRbrbRbubSbTbUbSbUbQb Rrbhb Rhb V RQbrb RSbQb ESb R EVbSbWbXbSbWbSbVb s E R r E s LYbVb LVb EZbYb1bZb1b2bVbYbZb3bVbZb4bVb3bWbVb4b5b4b6b5bWb4b7b2b1b7b5b6b8b5b7b8b7b1b9bTbSb9bSb0b!bTb9b#b!b9bSb$b0bSbXb$b$b%b&bXb%b$b(b!b#b)b!b(b%b(b&b%b)b(b*bQb+bRbQb*b-b*b:b-bRb*bUb;bQbQb;b+bUb/b;b/b=b;b>b=b/b>b-b:b?b-b>b?b>b/b@b[b]b1b@b^b1b^b8b_b@b1b_b[b@b J1bYb JYb Lab_b1b B1b J Bab1beb,b_beb_bab u J t u B J D 4ab Dab B_b,b.b{b_b.b|b.b,b}b.b|b{b~b_b~b[b_b`bac~b~bac[bbc|bccbc}b|bac`bbcacbcccdcec@bfcecgcfc^becec^b@bhcdc@b]bhc@bicjchcichc]bkcjcickcfcgclcfckclckcic K z I2b K M2b MZb2b7bec A z K A K2bdc2bec{b2bdc{b A2b{b ` A C A ` ~ C `~bdchc~b{bdc.bfb `.b `{b T F Ssb T Usb Upb G Tsb G F T+bsbtb+btb*b3bsb+b3b Gsb0b3b+bZb M GZb G3b9b+b;b9b0b+b$b4b3b$b3b0b * 1 Z * Z &mc ? *mc *ncJb & $Jb $obJb * &Jbnc *ObocncObncJbocpcqcpcrcqcqcncocqcscncnctcmcsctcncucvctctcvcmcucwcvcwcxcvcrcpcwcwcpcxc (KbHb (Hb % - ( )scqcPbscPbKbscKb (sc ( - + - ) >sc -tcsc >db ^ @db @bb.bdbfb.b}bdbyc ^dbycdb}bzc { ^zc ^ycAc}bbcAcyc}bzcBcCczcycBcDcEczcDczcCcBcAcFcycAcBcGcHcAcAcHcFcIcEcDcJcIcDcHcGcIcHcIcJc|b,bebcb|bebBcFcccBccc|bBc|bcb ]cb 8 ] 8 7 ]BccbCc ] |CcBc ] = ?mcvc =mc , 6 = , 5 6KcvcxcKcxcLcMc , =McvcKcMc =vcMcDc ,Cc | ,Cc ,DcNcMcKcOcMcNcPcJcDcPcDcMcQcRcKcLcQcKcScTcQcScQcLcRcUcKcVcUcWcVcNcUcUcNcKcScXcTcScYcXcXcVcWcYcVcXcZc1cMc1cPcMc2c3c1c1c3cPc4cZcMc4c5c6cOc5c4cOc4cMc2c7c3c5c7c6c5c8c7c7c8c3cRc4cUcucRcQcucQcwcZcRcucZc4cRc /uctc /tc > /Zcuc .Zc / .EcZcIc1cZcIcZcEc _ / ; _ . / {zcEc {Ec .AbkbjbvbAbjb9cAbvb0cGbAb0cAb9c-bvbub-bubRb-b9cvb?b9c-b!c9c?b#c$c%c#c9c&c0c9c#c0c#c%c(c)c*c9c)c&c9c!c)c)c!c*c+c-c%c+c%c$c*c-c+c(c*c+c:b*btbwb:btbybwbxbybBbwb&c>b:b&c:bwb&cwbBb)c>b&cFb#c&cFb&cBb%cDbGb%cGb0c%c-c:cMbnbDbMbmbnbMbDb%c;c%c:c;cMb%cScMb;cScpcMbocObMbocMbpc/cSc;cYcSc/cLcxcpcLcpcSc:c=c;c;c=c>c:c?c=c?c@c=c[c;c>c/c;c[c]c[c^c]c/c[c?c_c@c?c,c_c_c]c^c,c]c_c$c>c=c$c=c+c$c#cFbTcXc[cTc[c>cEb$cFbrc>c$crcTc>crc$cEbNbrcEbwcQcTcwcTcrcCbNbEbLbNbCbqcrcNbPbqcNb*c?c:c*c:c-c*c!c?b.c{c,c.c,c?c/b*c?b|c?c*c|c.c?c!b*c/b!b|c*c}c~c.c}c.c|cUb!b/bTb!bUb`c|c!b)b`c!b|cadbd|c`cadadcddd`ccdadedfdgdcdfdddcdhdfdfdhdgdidedgd}cidgd|cbdid|cid}cjd.ckd{c.cjdldjdmdld{cjdndodpdod~cpdkd.codod.c~cqdndpdqdldmdrdldqdrdqdpd5b%bXb5bXbWbcd`c)bcd)b%bcd%b5b^b5b8bfccd5bfc5b^blccdfchdcdlcgcec7b6bgc7b&b6b4bddfdkcddkcgcdd6b&bddgc6b$b&b4b(baddd(bdd&bgdpd~cgd~c}cgdhdlc3c8crd3crdpdicgdlcicpdgdHc3cpdHcpdicacHcicJcPc3cJc3cHc]bacic[bac]bFcHcacccFcacedjckcedkcfd`bhcjc`b~bhcndedidndidodndjcedGc`bjcGcjcnd2cGcndAcbc`bAc`bGc7cndqd7c2cndIcGc2c1cIc2c(c=b>b(c>b)c(c+c=c#b;b=b#b9b;b@c(c=c@c=b(cbd#b=bbd=b@ckdbd@cad(b#bad#bbdjd@c_cjdkd@codidbdodbdkdldrd8cld8c5cVc5cOcVcOcNc]cld5c]c5cVc/cVcYc/c]cVc,c{cld,cld]cWc[cXc6cWcUc6cUc4c^c[cWcmdWc6cmd^cWc_c^cmdqd6c7cqdmd6cjd_cmd","wires":["2rb|cad p|c a p/c apb/c~c wbcHd KocPdrb|cad","2 p|c arb|cibsb,cjbtb^ckbub[clbvb?cmbwb=cnbyb+cobBb*cqbHb9cAb Koc8b wbcNbpb/cgb p/c a p|c a","2 :)c a KocPd IncOd GmcNd ElcMd CjcLd AicKd yhcId wbcHd $1c a wbcNb Koc8b :)c a","2rb|cibib|crb0b|c pad|crbwd|cib>b|c awd|cadad|cwd0b|c>bib|cwdrb|cad p|c arb|cib","20b|c>bib|cwdjb,cxdkb^cydlb[czdmb?cAdnb=cBdob+cCdqb*cEdAb9cGd8bocacNbbc,bgb/cod0b/c>b0b|c>b","2ad|cwd0b|c>b0b{c>b0b.c>b0b_c>b0b]c>b0b@c>b0b>c>b0b/c>b~c/codHdbc,bPdocacad|cwd","20b)cScPdocacOdnc`bNdmc~bMdlc}bLdjc|bKdic{bIdhc.bHdbc,b0b1cKcNbbc,b8bocac a)cSc","2wd|cib>b|c a>b/c aod/cgb,bbcNbacoc8bwd|cib","2>b|c awd|cadacocPd,bbcHdod/c~c>b/c a>b|c a","2acocPdSc)c0bRc(c cQc%c ePc#c gOc0c iNc7c kMc5c mLc3c oHcYc {DcJchbacoc8b,bbcNbKc1c a,bbcHdacocPd","2ib|crb0b|c p0b/c pgb/cpbNbbc w8boc Kib|crb","20b|c pad|crbPdoc KHdbc w~c/cpb0b/c p0b|c p","2 a)c :8boc K6bnc I3bmc GZblc EWbjc CTbic AQbhc yNbbc w0b1c $Hdbc wPdoc K0b)c :","2ib|cwd8bocac0b)cSc0bSc)c8bacocibwd|crbad|c KPdoc :0b)c ,0bSc 1Pdacebadwdebwdad 1acPd ,Sc0b :)c a KocPdrb|cadib|cwd","2 1acPd ,Sc a 1ac8b S,bNb /Kc a S,bHd 1acPd","2ebwdibeb>b0bdb>b0bcb>b0bbb>b0bab>b0b `>b0b ~>b0b }>b0b }odgb S,bNb 1ac8bebwdib","2eb>b0bebwdad 1acPd S,bHd }od~c }>b0beb>b0b","2ebadwdeb0b>b }0b>b }~cod SHd,b 1Pdacebadwd","2 ,0bSc 18bac Z6b`b Y3b~b XZb}b WWb|b VTb{b TQb.b SNb,b /0bKc SHd,b 1Pdac ,0bSc","2eb0b>bebibwd 18bac SNb,b }gbod }0b>beb0b>b","2 p0b|crbad|c KPdoc wHdbcpb~c/c p0b/c p0b|c","2 :0b)c K8boc I6bnc G3bmc EZblc CWbjc ATbic yQbhc wNbbc $0b1c wHdbc KPdoc :0b)c","2rbib|c p0b|c p0b/cpbgb/c wNbbc K8bocrbib|c","28bacocNb,bbc0bKc1cHd,bbcPdacoc0bSc)c8bacoc","2ibwd|c0b>b|c0b>b/cgbod/cNb,bbc8bacocibwd|c","20b>b|cadwd|ccdxd,cedyd^cgdzd[cidAd?ckdBd=cmdCd+cqdEd*cDdGd9cPdacocHd,bbc~cod/c0b>b/c0b>b|c","2pb/c~c p/c apb/cgbgb/cpb0b/c p~c/cpbod/cgb>b/c aod/c~c~c/cod0b/c>bgb/codpb/c~c","2 wbcHdpb/c~cgb/codNbbc,b0b1cKc0bKc1cNb,bbcgbod/cpb~c/c wHdbc $0b1c /0bKc SHd,b }~cod }od~c S,bHd /Kc0b $1c a wbcHd","2ib|crb8boc K4bpc L1brc MXbtc NUbvc ORbxc PObzc QDbCc RzbFc UhbJc 8 a)c :0bSc ,8bac 1ibwdebrbadeb KPd 1 :0b , ,0b : 1Pd Kebadrbebwdib 1ac8b ,Sc0b :)c a Koc8brb|cibib|crb","28bac 1 aSc ,!bRc _$bQc ^&bPc ])bOc [+bNc ?:bMc >/bLc =-cHc ;`cDc #Pdac 1Hd,b S0bKc /Nb,b S8bac 1","2Pdac 1adwdeb a>beb0b>b }~cod }Hd,b SPdac 1","2ibwdeb8bac 1Nb,b Sgbod } a>b } a>bebibwdeb","2 KPd 1rbadeb p aeb p a }pb~c } wHd S KPd 1","2 :0b , KPd 1 wHd S $0b / wNb S K8b 1 : a ,","2 K8b 1 wNb Spbgb } p a } p aebrbibeb K8b 1","2eb0b pebadrb 1Pd K SHd w }~cpb }0b peb0b p","2 1Pd K ,0b : _ c - ^ e + ] g * [ i ) ? k ( > m & = o % ; { 0 #hb 8 18b K SNb w /0b $ SHd w 1Pd K","2ebibrbeb0b pdb0b pcb0b pbb0b pab0b p `0b p ~0b p }0b p }gbpb SNb w 18b Kebibrb","2 a1c $0bKc /Nb,b Sgbod }pb~c } wHd S $0b / /0b $ SHd w }~cpb }odgb S,bNb /Kc0b $1c a wbcNbpb/cgbgb/cpbNbbc w a1c $","2 a)c : aSc ,Pdac 1adwdebwdadebacPd 1Sc0b ,)c a :ocPd K|cadrb|cwdibocac8b)cSc aSc)c aacoc8bwd|cibad|crbPdoc K0b)c :","2)cSc0bocacPdnc`bOdmc~bNdlc}bMdjc|bLdic{bKdhc.bIdbc,bHd1cKc abc,bNbocac8b)cSc a","2|cwdibocac8bbc,bNb/codgb/c>b a|c>b a|cwdib","2|cwdad|c>b a/c>b a/cod~cbc,bHdocacPd|cwdad","2)c0b :ocPd KncOd ImcNd GlcMd EjcLd CicKd AhcId ybcHd w1c0b $bcNb woc8b K)c a :","2ocPd K|cadrb|c a p/c a p/c~cpbbcHd wocPd K","2|cibrboc8b KbcNb w/cgbpb/c a p|c a p|cibrb","2wdadebacPd 1,bHd Sod~c }>b a }>b aebwdadeb","2acPd 1Sc0b ,Rc c _Qc e ^Pc g ]Oc i [Nc k ?Mc m >Lc o =Hc { ;Dchb #ac8b 1,bNb SKc a /,bHd SacPd 1","2,bNb Sac8b 1wdibeb>b aeb>b a }odgb },bNb S","2acocPdwd|cadvd|cbdud|cddtd|cfdsd|chdrd|cjdpd|cldnd|cndad|cwdPdocac0b)cSc0bSc)cPdacocadwd|cwdad|cacPdocSc a)c)c aScocPdac|cadwd|cwdadocacPd)cSc aSc)c0bacocPd","2wdad|c>b0b|c>b0b{c>b0b.c>b0b_c>b0b]c>b0b@c>b0b>c>b0b/cod~c/c,bHdbcacPdocwdad|c","2Sc0b)cac8boc`b6bnc~b3bmc}bZblc|bWbjc{bTbic.bQbhc,bNbbcKc a1c,bHdbcacPdocSc0b)c","2>b0b|cwdib|cac8boc,bNbbcodgb/c>b0b/c>b0b|c","2|cadwd|c a>b/c a>b/c~codbcHd,bocPdac|cadwd","2)c0bScoc8bacnc6b`bmc3b~blcZb}bjcWb|bicTb{bhcQb.bbcNb,b1c aKcbcHd,bocPdac)c0bSc","2|cibwd|c a>b/c a>b/cgbodbcNb,boc8bac|cibwd","2~c/codHdbc,b0b1cKc0bKc1cHd,bbc~cod/cod~c/c,bHdbcKc a1c1c aKcbcHd,b/c~cod/cod~cbc,bHd1cKc aKc1c a,bbcHdod/c~c~c/cod","2~c/cpbHdbc w a1c $ aKc /Hd,b S~cod }od~c },bHd SKc0b /1c a $bcHd w/c~cpb/codgbbc,bNb1cKc aKc1c0b,bbcNbod/cgb~c/cpb","2ebwdibeb>b0beb?b#beb@b%beb[b(beb]b*beb^b-beb_b;beb;c=beb}c:cebwdadebadwdeb0b>bebibwdebrbadeb p0bebrbibebibrbeb0b pebadrbebwdib","2eb p0bebrbib 1 K8b S wNb }pbgb } p0beb p0b","2ebrbadeb p0b } p0b }pb~c S wHd 1 KPdebrbad","2 , : a 1 K8b S wNb / $0b S wHd 1 KPd , :0b","2 }0b p }~cpb }odgb }>b0b }od~c }~cod }0b>b }gbod }pb~c } p0b }pbgb }gbpb } a p","2pb~c/c p0b/cpbgb/cgbpb/c0b p/c~cpb/codgb/c>b0b/cod~c/c~cod/c0b>b/cgbod/cpb~c/c","20b p|cibrb|c8b KocNb wbcgbpb/c0b p/c0b p|c","2adrb|c0b p|c0b p/c~cpb/cHd wbcPd Kocadrb|c","20b :)cPd KocOd IncNd GmcMd ElcLd CjcKd AicId yhcHd wbc0b $1cNb wbc8b Koc a :)c","20b>b|cibwd|crbad|c p a|crbib|cibrb|c0b p|cadrb|cwdib|c>b0b|cwdad|cadwd|c0b>b|c","2 :0b)c K8boc J7bqc H5bsc F2buc DYbwc BVbyc zSbBc xPbEc9bEbIcHbAb9crbib|cibrb|c8b Koc0b :)c0b ,Sc8b 1acibebwdrbebad K 1Pd : ,0b , :0b 1 KPdebrbadebibwd 18bac ,0bSc :0b)c","2 : , a K 18b w SNb $ / a w SHd K 1Pd : ,0b","2rbebad peb0b p }0bpb }~c w SHd K 1Pdrbebad","2 K 18brbebib peb0b p }0bpb }gb w SNb K 18b","20b ,ScPd 1acOd Z`bNd Y~bMd X}bLd W|bKd V{bId T.bHd S,b a /KcNb S,b8b 1ac a ,Sc","2ibebwd aeb>b a }>bgb }odNb S,b8b 1acibebwd","2adebwd aeb>b a }>b~c }odHd S,bPd 1acadebwd","2 SNb,b /0bKc $0b1c wNbbcpbgb/cgbpb/cNb wbc0b $1c a /KcNb S,bgb }odpb }~c w SHd $ /0b / $0b S wHd }pb~c }gbod SNb,b","2rbadebibwdeb a>bebadwdebwdadeb>b aebwdibebadrbeb a pebibrbebrbibeb p aebrbadeb","2Nb w S8b K 1ibrbeb a peb a p }gbpb }Nb w S","2adrbeb a peb0b p }~cpb }Hd w SPd K 1adrbeb","2 a : ,8b K 1Nb w S a $ /Hd w SPd K 10b : ,","2~cod }0b>b }gbod }pb~c } p a }pbgb }gbpb }0b p }~cpb }odgb }>b0b }od~c }~cod }","2 :0b , K8b 1 J7b 2 H5b 3 F2b 4 DYb 5 BVb 6 zSb 7 xPb 99bEb !HbAb @rbibebibrbeb8b K 1 a : , a , :8b 1 Kibebrbrbebib K 18b : ,0b , : a 1 K8bebrbibebibrb 18b K ,0b : :0b ,","28b 1 K a , :!b _ -$b ^ +&b ] *)b [ )+b ? (:b > &/b = %-c ; 0`c # 8Pd 1 KHd S w a / $Nb S w8b 1 K","2ibebrb8b 1 K6b Z I3b Y GZb X EWb W CTb V AQb T yNb S wgb }pb a } p aeb pibebrb","2Pd 1 Kadebrb aeb p a } p~c }pbHd S wPd 1 K","2gbpb }pbgb } wNb S $0b / /0b $ SNb w }gbpb }pbgb S wNb / $0b $ /0b w SNbpb }gbgb }pbNb S w a / $ a $ /Nb w Sgbpb }","2adrbebwdibebac8b 1Sc0b ,)c0b :oc8b K|cibrb|crbiboc K8b)c :0bSc , aac 18bwdebibadebrbPd 1 K a , : a : ,Pd K 1adrbeb","2oc K8b|crbib|c p a/c p a/cpbgbbc wNboc K8b","2oc KPdbc wHd/cpb~c/c p a|c p a|crbadoc KPd","2bc wHdoc KPd)c : aoc K8bbc wNb1c $0bbc wHd","2wdebibac 18b,b SNbod }gb>b }0b>beb0bwdebib","2Sc ,0bac 18b`b Z6b~b Y3b}b XZb|b WWb{b VTb.b TQb,b SNbKc /0b,b SHdac 1PdSc ,0b","2wdebad>beb0b>b }0bod }~c,b SHdac 1Pdwdebad","2|crbib|cibrb|c a p|cadrb|cwdib|c>b a|cwdad|cadwd|c a>b|cibwd|crbad|c p a|crbib","2/c~cpb/c a p/c b q/c d r/c f s/c h t/c j u/c l v/c n |/c .fb/cgbpb/cpbgb/c p a/cpb~c/cgbod/c a>b/c~cod/cod~c/c>b a/codgb/c~cpb","2oc8bac)c0bSc&c aTc$c aUc!c aVc8c aWc6c aXc4c aZc2c a2cSc0b)cac8bocwdib|cadrb|cPd Koc0b :)c0b ,ScPd 1acadebwdwdebadac 1PdSc ,0b)c :0boc KPd|crbad|cibwdoc8bac","2Kc0b1c,bNbbcWdMbccVdLbdcUdKbecTdJbfcSdIbgcRdGbkcQdFbAcJdCbGcFdxb1codgb/c~cpb/cHd wbc0b $1c0b /KcHd S,b~c }odod }~c,b SHdKc / a1c $0bbc wHd/cpb~c/cgbodbcNb,b1c aKcKc a1c","2Kc0b /,bNb Sodgb }~cpb }Hd w S a $ / a / $Hd S w~c }pbod }gb,b SNbKc / a1c $0bbc wNb/cpbgb/cgbpbbcNb w1c0b $Kc0b /","2ibebwd aeb>badebwdwdebad>beb0bwdebibadebrb aeb pibebrbrbebib peb0brbebadibebwd","2 p }0bpb }~cgb }od a }>b~c }odod }~c>b }0bod }gb~c }pb a } pgb }pbpb }gb p } a"],"faceColors":[],"facesToFacets":["1abcd","1efgh","1ijkl","1mnopqrstuv","1wxyz","1ABCD","1EFGH","1IJKL","1MNOP","1QRST","1UVWX","1YZ12","13456","17890!#$%&()*+-:;","1/=>?","1@[]^","1_,.{","1|}~`","2abbbcbdb","2ebfbgbhb","2ibjbkblb","2mbnbobpb","2qbrbsbtb","2ubvbwbxb","2ybzbAbBb","2CbDbEbFb","2GbHbIbJbKbLbMbNbObPb","2QbRbSbTbUbVbWbXbYbZb1b2b3b4b5b6b","27b8b9b0b!b#b$b%b&b(b)b*b+b-b:b;b","2/b=b>b?b","2@b[b]b^b","2_b,b.b{b","2|b}b~b`b","2acbcccdc","2ecfcgchc","2icjckclc","2mcncocpc","2qcrcsctc","2ucvcwcxcyczcAcBcCcDcEcFcGcHcIcJc","2KcLcMcNcOcPcQcRcScTcUcVcWcXcYcZc","21c2c3c4c","25c6c7c8c","29c0c!c#c","2$c%c&c(c","2)c*c+c-c","2:c;c/c=c","2>c?c@c[c","2]c^c_c,c","2.c{c|c}c","2~c`cadbdcdddedfdgdhdidjdkdldmdnd","2odpdqdrd","2sdtdudvd","2wdxdydzd","2AdBdCdDd","2EdFdGdHd","2IdJdKdLd","2MdNdOdPdQdRdSdTdUdVdWdXdYdZd1d2d","23d4d5d6d7d8d9d0d!d#d$d%d&d(d)d*d","2+d-d:d;d/d=d>d?d@d[d","2]d^d_d,d","2.d{d|d}d","2~d`daebe","2cedeeefegeheiejekele","2meneoepeqereseteueve","2wexeyeze","2AeBeCeDe","2EeFeGeHe","2IeJeKeLeMeNeOePeQeRe","2SeTeUeVeWeXeYeZe1e2e3e4e5e6e7e8e","29e0e!e#e","2$e%e&e(e","2)e*e+e-e","2:e;e/e=e","2>e?e@e[e","2]e^e_e,e","2.e{e|e}e~e`eafbfcfdfefffgfhfifjf","2kflfmfnfofpfqfrfsftf","2ufvfwfxf","2yfzfAfBf","2CfDfEfFf","2GfHfIfJfKfLfMfNfOfPf","2QfRfSfTfUfVfWfXfYfZf1f2f3f4f5f6f","27f8f9f0f","2!f#f$f%f","2&f(f)f*f","2+f-f:f;f/f=f>f?f@f[f]f^f_f,f.f{f","2|f}f~f`fagbgcgdgegfggghgigjgkglg","2mgngogpg","2qgrgsgtg","2ugvgwgxg","2ygzgAgBg","2CgDgEgFg","2GgHgIgJg","2KgLgMgNgOgPgQgRgSgTg","2UgVgWgXgYgZg1g2g3g4g","25g6g7g8g9g0g!g#g$g%g&g(g)g*g+g-g","2:g;g/g=g>g?g@g[g]g^g_g,g.g{g|g}g","2~g`gahbhchdhehfhghhhihjhkhlhmhnh","2ohphqhrhshthuhvhwhxh","2yhzhAhBhChDhEhFhGhHh"],"floats":"W%;o_2{tD;g%16Dwk]Tu`2mbR!D:Yg=$S{Xipg/onkf2/goQnYmMtG3uJ#mbTh60UAo*9LYi!,Dp:`W[28eX`KYX,wABVtqbGsuNwLt1j*7lrkGpL4;N94Uv?GTuA5qb+B>?!;8j?oKpD!^vAT+X(]gCVl,:Uz{yi(#u05qbN7SJZselirKprs:+WBa7SchC]Lf21&Y-r.$u&5qbs9/4[yIl;sKp8Dc,vg^)c=hC9,{t+R63AHzBE^qb/iqNYS,l^*Np>ppKkP~^A,2COn,:l52*3?SB%^qboj_EMFBi,lRpaHA+L)6yzXhD~(rH@4L*b]{H|prb#Rj=vy>iNqYp_[c5}q.Kd3jEHTf2~fQ__WsV-$rb(VZLj_Di=$2p6h-QvpzDLh4E3;rH-K|1z182Z~rb%m1-u9?l{u6pQ/_XsLiN5#lFGO088+{,lhM9mxsb/+W*RjdlwF6p(QiGQ}B7-X-Hw#tb:];-&]t@RaTu~nub4>TveIdmOi_p%@Jv-F,_Hb$IF!f23.8>!^kB-zxbHGq$bgQ_.8mlY/@q_SsH[~;#ud`%]cyVM?AbKds%pnpW8gIj//Iry@1A%!>1LPszS@w9W*HbZEzQm7%X=gFj90[rd(g2[2+_Nob#5ZY95.HbAS,w~w){-w@kDQ]sgIPU!Ip)Yq_xMu2;v@Objo0K1.H4A_[kk^^sdAh2edq^O/Q70m!;{_ObX|_XTLYvvO6m&)_sE^Y[H>xFU]Gwf3i]_DSbfNET6HR^3`5ijQKtdP#8::e)C=NDeGm]kGSb_Y~zDY6Y?z|iu8Ktu>tHxi0XcXCFl4x]k,ZbK5~tYq`]Y)S=_6uSnNAxS{Xiy|UuRz1bp}D&Ili8GM|!-y0^}aA7O]ml35pB,oic?.[NZ~nJUZ/KPY?3}!F1;Belg#JBkKkcz@`:f]TvTrpN&~8u^Hoc4~iG=b4WZselQchCcH]N=F1*L-9W!=zB}[rcC^A+Upj=0Lalyp2CN&yHXmqNRW:>0jRBM`rc5l^=g3F63cnnT~2CwXUUbn_E{eWvba(HwDvc`e{Y%SjMe^HiMEhDD:UUqghQEa)Dew-H{HvcllRzB;+-4M7k`9iDjD5[tEwXHQ??^8KO@@yc~1e.-;S0IDDi#UjEifJ&t>QK4NON_WsV]XCcC?g78R}E0e4i|d4EQ$^N0>sChxYEz182c.FcpQY.`ta=rJBj%G4ED_8Aqzq745CXhQ:2KeGc!tWCI[B$g}yi[mlFlTb;AJk%UctUtyJ9vVJcup-*a-{,]O/k]}lF8]VUt=W*C`s6wUN9:WJc9sRz/hF#D2jlyvoGMu7[F-nU92K^5a*QXkllpN0IXqgu_Xi&hr53am+u:x9cc7Kv+;A8y56m`,#I!`BH:LK+ElF.mX@udC9cyhFTt5Uvh#d+qb8jbOsVmc6dt9IHRnZ.Sh/#Fua=zd`%11>l]cyVPy6dC-)AZzt%,Dq7|npWb:kw8gIjE>&2KcneTB:A0727{:>1*~A.Y2G{NAIi%-v9Wh6e~ar;?jZDZNrzDP$zo]BE=gFjyOG9|77eZI{8sR{w5#|^s7G5&C3Q5-nl|L:;El0fs1B;m%J/WzHA^8EM>(HE`O`ibFn]-0pg*5,[mR&%U^[72A)Q>rL.PSqn{DQ]"}],"compressed":true,"base":"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!#$%&()*+-:;/=>?@[]^_,.{|}~`","baseFloat":",.-0123456789"};
+
+            // Z is up for FreeCAD
+            THREE.Object3D.DEFAULT_UP = new THREE.Vector3(0, 0, 1);
+
+            const defaultWireColor = new THREE.Color('rgb(0,0,0)');
+            const defaultWireLineWidth = 2; // in pixels
+
+            const raycasterObj = []; // list of obj that can mouseover highlight
+
+            const canvas = document.querySelector('#mainCanvas');
+
+            const scene = new THREE.Scene();
+
+            const renderer = new THREE.WebGLRenderer({
+                alpha: true,
+                antialias: true,
+                canvas: canvas
+            }); // Clear bg so we can set it with css
+            renderer.setClearColor(0x000000, 0);
+
+            let renderRequested = false;
+
+            // HemisphereLight gives different colors of light from the top
+            // and bottom simulating reflected light from the 'ground' and
+            // 'sky'
+            scene.add(new THREE.HemisphereLight(0xC7E8FF, 0xFFE3B3, 0.4));
+
+            const dLight1 = new THREE.DirectionalLight(0xffffff, 0.4);
+            dLight1.position.set(5, -2, 3);
+            scene.add(dLight1);
+            const dLight2 = new THREE.DirectionalLight(0xffffff, 0.4);
+            dLight2.position.set(-5, 2, 3);
+            scene.add(dLight2);
+
+            if (data.compressed) {
+                const base = data.base;
+                const baseFloat = data.baseFloat;
+
+                function baseDecode(input) {
+                    const baseCt = base.length;
+                    const output = [];
+                    const len = parseInt(input[0]); // num chars of each element
+                    for (let i = 1; i < input.length; i += len) {
+                        const str = input.substring(i, i + len).trim();
+                        let val = 0;
+                        for (let s = 0; s < str.length; s++) {
+                            const ind = base.indexOf(str[s]);
+                            val += ind * Math.pow(baseCt, s);
+                        }
+                        output.push(val);
+                    }
+                    return output;
+                }
+
+                function floatDecode(input) {
+                    const baseCt = base.length;
+                    const baseFloatCt = baseFloat.length;
+                    let numString = '';
+                    for (let i = 0; i < input.length; i += 4) {
+                        const b90chunk = input.substring(i, i + 4).trim();
+                        let quotient = 0;
+                        for (let s = 0; s < b90chunk.length; s++) {
+                            const ind = base.indexOf(b90chunk[s]);
+                            quotient += ind * Math.pow(baseCt, s);
+                        }
+                        let buffer = '';
+                        for (let s = 0; s < 7; s++) {
+                            buffer = baseFloat[quotient % baseFloatCt] + buffer;
+                            quotient = parseInt(quotient / baseFloatCt);
+                        }
+                        numString += buffer;
+                    }
+                    let trailingCommas = 0;
+                    for (let s = 1; s < 7; s++) {
+                        if (numString[numString.length - s] == baseFloat[0]) {
+                            trailingCommas++;
+                        }
+                    }
+                    numString = numString.substring(0, numString.length - trailingCommas);
+                    return numString;
+                }
+
+                // Decode from base90 and distribute the floats
+                for (const obj of data.objects) {
+                    obj.floats = JSON.parse('[' + floatDecode(obj.floats) + ']');
+                    obj.verts = baseDecode(obj.verts).map(x => obj.floats[x]);
+                    obj.facets = baseDecode(obj.facets);
+                    obj.wires = obj.wires.map(w => baseDecode(w).map(x => obj.floats[x]));
+                    obj.facesToFacets = obj.facesToFacets.map(x => baseDecode(x));
+                }
+            }
+            else {
+                for (const obj of data.objects) {
+                    obj.verts = obj.verts.map(x => parseFloat(x));
+                    obj.wires = obj.wires.map(w => w.map(x => parseFloat(x)))
+                    obj.facesToFacets = obj.facesToFacets.map(w => w.map(x => parseFloat(x)));
+                }
+            }
+            // Get bounds for global clipping
+            const globalMaxMin = [{min: null, max: null},
+                                    {min: null, max: null},
+                                    {min: null, max: null}];
+            for (const obj of data.objects) {
+                for (let v = 0; v < obj.verts.length; v++) {
+                    if (globalMaxMin[v % 3] === null
+                        || obj.verts[v] < globalMaxMin[v % 3].min) {
+                        globalMaxMin[v % 3].min = obj.verts[v];
+                    }
+                    if (globalMaxMin[v % 3] === null
+                        || obj.verts[v] > globalMaxMin[v % 3].max) {
+                        globalMaxMin[v % 3].max = obj.verts[v];
+                    }
+                }
+            }
+            let bigrange = 0;
+            // add a little extra
+            for (const i of globalMaxMin) {
+                const range = i.max - i.min;
+                if (range > bigrange) {
+                    bigrange = range;
+                }
+                i.min -= range * 0.01;
+                i.max += range * 0.01;
+            }
+
+            const camCenter = new THREE.Vector3(
+                0.5 * (globalMaxMin[0].max - globalMaxMin[0].min) + globalMaxMin[0].min,
+                0.5 * (globalMaxMin[1].max - globalMaxMin[1].min) + globalMaxMin[1].min,
+                0.5 * (globalMaxMin[2].max - globalMaxMin[2].min) + globalMaxMin[2].min );
+            const viewSize = 1.5 * bigrange; // make the view area a little bigger than the object
+            const aspectRatio = canvas.clientWidth / canvas.clientHeight;
+            const originalAspect = aspectRatio;
+
+            function initCam(camera) {
+                // XXX this needs to treat the perspective and orthographic
+                // cameras differently
+                camera.position.set(
+                    data.camera.position_x,
+                    data.camera.position_y,
+                    data.camera.position_z);
+                camera.lookAt(camCenter);
+                camera.updateMatrixWorld();
+            }
+
+            let cameraType = data.camera.type;
+            const persCamera = new THREE.PerspectiveCamera(
+                50, aspectRatio, 1, 100000);
+            initCam(persCamera);
+            const orthCamera = new THREE.OrthographicCamera(
+                -aspectRatio * viewSize / 2, aspectRatio * viewSize / 2,
+                viewSize / 2, -viewSize / 2, -100000, 100000);
+            initCam(orthCamera);
+
+            function assignMesh(positions, color, opacity, faces) {
+                const baseGeometry = new THREE.BufferGeometry();
+                baseGeometry.setAttribute('position', new THREE.BufferAttribute(
+                    positions, 3));
+
+                // EdgeSplitModifier is used to combine verts so that smoothing normals can be generated WITHOUT removing the hard edges of the design
+                // REF: https://threejs.org/examples/?q=edge#webgl_modifier_edgesplit - https://github.com/mrdoob/three.js/pull/20535
+                const edgeSplit = new EdgeSplitModifier();
+                const cutOffAngle = 20;
+                const geometry = edgeSplit.modify(
+                    baseGeometry, cutOffAngle * Math.PI / 180);
+                geometry.computeVertexNormals();
+                geometry.computeBoundingSphere();
+
+                const material = new THREE.MeshLambertMaterial({
+                    color: color,
+                    side: THREE.DoubleSide,
+                    vertexColors: false,
+                    opacity: opacity,
+                    transparent: opacity != 1.0,
+                    fog: false
+                });
+
+                const meshobj = new THREE.Mesh(geometry, material);
+                meshobj.name = meshobj.uuid;
+                faces.push(meshobj.uuid);
+                scene.add(meshobj);
+                raycasterObj.push(meshobj);
+            }
+
+            const objects = [];
+            for (const obj of data.objects) {
+                // Each face gets its own material because they each can
+                // have different colors
+                const faces = [];
+                if (obj.facesToFacets.length > 0) {
+                    for (let f=0; f < obj.facesToFacets.length; f++) {
+                        const facecolor = obj.faceColors.length > 0 ? obj.faceColors[f] : obj.color;
+                        const positions = new Float32Array(obj.facesToFacets[f].length * 9);
+                        for (let a=0; a < obj.facesToFacets[f].length; a++) {
+                            for (let b=0; b < 3; b++) {
+                                for (let c=0; c < 3; c++) {
+                                    positions[9 * a + 3 * b + c] = obj.verts[3 * obj.facets[3 * obj.facesToFacets[f][a] + b ] + c ];
+                                }
+                            }
+                        }
+                        assignMesh(positions, facecolor, obj.opacity, faces);
+                    }
+                } else {
+                    // No facesToFacets means that there was a tessellate()
+                    // mismatch inside FreeCAD. Use all facets in object to
+                    // create this mesh
+                    const positions = new Float32Array(obj.facets.length * 3);
+                    for (let a=0; a < obj.facets.length; a++) {
+                        for (let b=0; b < 3; b++) {
+                            positions[3 * a + b] = obj.verts[3 * obj.facets[a] + b];
+                        }
+                    }
+                    assignMesh(positions, obj.color, obj.opacity, faces);
+                }
+
+                // Wires
+                // cannot have lines in WebGL that are wider than 1px due to browser limitations so Line2 workaround lib is used
+                // REF: https://threejs.org/examples/?q=fat#webgl_lines_fat - https://jsfiddle.net/brLk6aud/1/
+                // This material is shared by all wires in this object
+                const wirematerial = new LineMaterial( {
+                    color: defaultWireColor,
+                    linewidth: defaultWireLineWidth,
+                    dashed: false, dashSize: 1, gapSize: 1, dashScale: 3
+                } );
+                wirematerial.resolution.set(
+                    canvas.clientWidth * window.devicePixelRatio,
+                    canvas.clientHeight * window.devicePixelRatio);
+
+                const wires = [];
+                for (const w of obj.wires) {
+                    const wiregeometry = new LineGeometry();
+                    wiregeometry.setPositions(w);
+                    const wire = new Line2(wiregeometry, wirematerial);
+                    wire.computeLineDistances();
+                    wire.scale.set(1, 1, 1);
+                    wire.name = wire.uuid;
+                    scene.add(wire);
+                    wires.push(wire.name);
+                }
+                objects.push({
+                    data: obj,
+                    faces: faces,
+                    wires: wires,
+                    wirematerial: wirematerial,
+                    gui_link: null
+                });
+            }
+
+            // ---- GUI Init ----
+            const gui = new GUI({ width: 300, closeFolders: true });
+            const addFolder = GUI.prototype.addFolder;
+            GUI.prototype.addFolder = function(...args) {
+                return addFolder.call(this, ...args).close();
+            }
+            const guiparams = {
+                wiretype: 'Normal',
+                wirewidth: defaultWireLineWidth,
+                wirecolor: '#' + defaultWireColor.getHexString(),
+                clippingx: 100,
+                clippingy: 100,
+                clippingz: 100,
+                cameraType: cameraType,
+                navright: function() { navChange([1,  0, 0]); },
+                navtop:   function() { navChange([0,  0, 1]); },
+                navfront: function() { navChange([0, -1, 0]); }
+            };
+
+            // ---- Wires ----
+            const wiretypes = { Normal: 'Normal', Dashed: 'Dashed', None: 'None' };
+
+            const wireFolder = gui.addFolder('Wire');
+            wireFolder.add(guiparams, 'wiretype', wiretypes).name('Wire Display').onChange(wireChange);
+            wireFolder.add(guiparams, 'wirewidth').min(1).max(5).step(1).name('Wire Width').onChange(wireChange);
+            wireFolder.addColor(guiparams, 'wirecolor').name('Wire Color').onChange(wireChange);
+
+            function wireChange() {
+                for (const obj of objects) {
+                    const m = obj.wirematerial;
+                    if (m.dashed) {
+                        if (guiparams.wiretype != 'Dashed') {
+                            m.dashed = false;
+                            delete m.defines.USE_DASH;
+                        }
+                    } else {
+                        if (guiparams.wiretype == 'Dashed') {
+                            m.dashed = true;
+                            // Dashed lines require this as of r122. delete if not dashed
+                            m.defines.USE_DASH = ""; // https://discourse.threejs.org/t/dashed-line2-material/10825
+                        }
+                    }
+                    if (guiparams.wiretype == 'None') {
+                        m.visible = false;
+                    } else {
+                        if ((obj.faces.length == 0) | scene.getObjectByName(obj.faces[0]).material.visible){
+                            m.visible = true;
+                        }
+                    }
+                    m.linewidth = guiparams.wirewidth;
+                    m.color = new THREE.Color(guiparams.wirecolor);
+                    m.needsUpdate = true;
+                }
+                requestRender();
+            }
+            wireChange();
+
+            // ---- Clipping ----
+            const clippingFolder = gui.addFolder('Clipping');
+            clippingFolder.add(guiparams, 'clippingx').min(0).max(100).step(1).name('X-Axis Clipping').onChange(clippingChange);
+            clippingFolder.add(guiparams, 'clippingy').min(0).max(100).step(1).name('Y-Axis Clipping').onChange(clippingChange);
+            clippingFolder.add(guiparams, 'clippingz').min(0).max(100).step(1).name('Z-Axis Clipping').onChange(clippingChange);
+
+            const clipPlaneX = new THREE.Plane(new THREE.Vector3( -1, 0, 0 ), 0);
+            const clipPlaneY = new THREE.Plane(new THREE.Vector3( 0, -1, 0 ), 0);
+            const clipPlaneZ = new THREE.Plane(new THREE.Vector3( 0, 0, -1 ), 0);
+
+            function clippingChange() {
+                if (guiparams.clippingx < 100 || guiparams.clippingy < 100 || guiparams.clippingz < 100) {
+                    if (renderer.clippingPlanes.length == 0) {
+                        renderer.clippingPlanes.push(clipPlaneX, clipPlaneY, clipPlaneZ);
+                    }
+                }
+                clipPlaneX.constant = (globalMaxMin[0].max - globalMaxMin[0].min) * guiparams.clippingx / 100.0 + globalMaxMin[0].min;
+                clipPlaneY.constant = (globalMaxMin[1].max - globalMaxMin[1].min) * guiparams.clippingy / 100.0 + globalMaxMin[1].min;
+                clipPlaneZ.constant = (globalMaxMin[2].max - globalMaxMin[2].min) * guiparams.clippingz / 100.0 + globalMaxMin[2].min;
+                requestRender();
+            }
+
+            // ---- Camera & Navigation ----
+            const camFolder = gui.addFolder('Camera');
+            const cameraTypes = { Perspective: 'Perspective', Orthographic: 'Orthographic' };
+            camFolder.add(guiparams, 'cameraType', cameraTypes).name('Camera type').onChange(cameraChange);
+            camFolder.add(guiparams, 'navright').name('View Right');
+            camFolder.add(guiparams, 'navtop').name('View Top');
+            camFolder.add(guiparams, 'navfront').name('View Front');
+
+            function navChange(v) {
+                const t = new THREE.Vector3();
+                new THREE.Box3().setFromObject(scene).getSize(t);
+                persControls.object.position.set(
+                    v[0] * t.x * 2 + camCenter.x,
+                    v[1] * t.y * 2 + camCenter.y,
+                    v[2] * t.z * 2 + camCenter.z);
+                persControls.target = camCenter;
+                persControls.update();
+                orthControls.object.position.set(
+                    v[0] * t.x + camCenter.x,
+                    v[1] * t.y + camCenter.y,
+                    v[2] * t.z + camCenter.z);
+                orthControls.target = camCenter;
+                orthControls.update();
+                // controls.update() implicitly calls requestRender()
+            }
+
+            function cameraChange(v) {
+                cameraType = v;
+                requestRender();
+            }
+
+            const guiObjects = gui.addFolder('Objects');
+            for (const obj of objects) {
+                // Ignore objects with no vertices
+                if (obj.data.verts.length > 0) {
+                    const guiObjData = {
+                        obj: obj, color: obj.data.color, opacity: obj.data.opacity, show: true };
+                    const guiObject = guiObjects.addFolder(obj.data.name);
+                    guiObject.addColor(guiObjData, 'color').name('Color').onChange(GUIObjectChange);
+                    guiObject.add(guiObjData, 'opacity').min(0.0).max(1.0).step(0.05).name('Opacity').onChange(GUIObjectChange);
+                    guiObject.add(guiObjData, 'show').onChange(GUIObjectChange).listen();
+                    obj.gui_link = guiObjData
+                }
+            }
+
+            function GUIObjectChange(v) {
+                for (const f of this.object.obj.faces) {
+                    const m = scene.getObjectByName(f).material;
+                    if (this.property == 'color') {
+                        m.color.setStyle(v);
+                    }
+                    if (this.property == 'opacity') {
+                        m.opacity = v;
+                        m.transparent = (v != 1.0);
+                    }
+                    if (this.property == 'show') {
+                        m.visible = v
+                    }
+                }
+                if (this.property == 'opacity') {
+                    const m = this.object.obj.wirematerial;
+                    m.opacity = v;
+                    m.transparent = (v != 1.0);
+                }
+                if (this.property == 'show') {
+                    const m = this.object.obj.wirematerial;
+                    m.visible = v
+                }
+                requestRender();
+            }
+
+
+            // Make simple orientation arrows and box - REF: http://jsfiddle.net/b97zd1a3/16/
+            const arrowCanvas = document.querySelector('#arrowCanvas');
+            const arrowRenderer = new THREE.WebGLRenderer({
+                alpha: true,
+                canvas: arrowCanvas
+            }); // clear
+            arrowRenderer.setClearColor(0x000000, 0);
+            arrowRenderer.setSize(arrowCanvas.clientWidth * window.devicePixelRatio,
+                                    arrowCanvas.clientHeight * window.devicePixelRatio,
+                                    false);
+
+            const arrowScene = new THREE.Scene();
+
+            const arrowCamera = new THREE.PerspectiveCamera(
+                50, arrowCanvas.clientWidth / arrowCanvas.clientHeight, 1, 500 );
+            arrowCamera.up = persCamera.up; // important!
+
+            const arrowPos = new THREE.Vector3(0, 0, 0);
+            arrowScene.add(new THREE.ArrowHelper(
+                new THREE.Vector3(1, 0, 0), arrowPos, 60, 0x7F2020, 20, 10));
+            arrowScene.add(new THREE.ArrowHelper(
+                new THREE.Vector3(0, 1, 0), arrowPos, 60, 0x207F20, 20, 10));
+            arrowScene.add(new THREE.ArrowHelper(
+                new THREE.Vector3(0, 0, 1), arrowPos, 60, 0x20207F, 20, 10));
+            arrowScene.add(new THREE.Mesh(
+                new THREE.BoxGeometry(40, 40, 40),
+                new THREE.MeshLambertMaterial({ color: 0xaaaaaa })
+            ));
+            arrowScene.add(new THREE.HemisphereLight(0xC7E8FF, 0xFFE3B3, 1.2));
+
+            // Controls
+            const persControls = new OrbitControls(persCamera, renderer.domElement);
+            persControls.target = camCenter; // rotate around center of parts
+            // persControls.enablePan = false;
+            // persControls.enableDamping = true;
+            persControls.update();
+            const orthControls = new OrbitControls(orthCamera, renderer.domElement);
+            orthControls.target = camCenter; // rotate around center of parts
+            // orthControls.enablePan = false;
+            // orthControls.enableDamping = true;
+            orthControls.update();
+
+            function render() {
+                renderRequested = false;
+                persControls.update();
+                if (cameraType == 'Perspective') {
+                    arrowCamera.position.copy(persCamera.position);
+                    arrowCamera.position.sub(persControls.target);
+                }
+                orthControls.update();
+                if (cameraType == 'Orthographic') {
+                    arrowCamera.position.copy(orthCamera.position);
+                    arrowCamera.position.sub(orthControls.target);
+                }
+                arrowCamera.lookAt(arrowScene.position);
+                arrowCamera.position.setLength(200);
+
+                if (cameraType == 'Perspective') {
+                    renderer.render(scene, persCamera);
+                }
+                if (cameraType == 'Orthographic') {
+                    renderer.render(scene, orthCamera);
+                }
+                arrowRenderer.render(arrowScene, arrowCamera);
+            };
+
+            function requestRender() {
+                if (!renderRequested) {
+                    renderRequested = true;
+                    requestAnimationFrame(render);
+                }
+            }
+
+            persControls.addEventListener('change', requestRender);
+            orthControls.addEventListener('change', requestRender);
+            renderer.domElement.addEventListener('mousemove', onMouseMove);
+            renderer.domElement.addEventListener('dblclick', onMouseDblClick);
+            window.addEventListener('resize', onMainCanvasResize, false);
+
+            onMainCanvasResize();
+            requestRender();
+
+            function onMainCanvasResize() {
+                const pixelRatio = window.devicePixelRatio;
+                const width = canvas.clientWidth * pixelRatio | 0;
+                const height = canvas.clientHeight * pixelRatio | 0;
+                const needResize = canvas.width !== width || canvas.height !== height;
+                const aspect = canvas.clientWidth / canvas.clientHeight;
+                if (needResize) {
+                    renderer.setSize(width, height, false);
+
+                    // See https://stackoverflow.com/questions/39373113/three-js-resize-window-not-scaling-properly
+                    const change = originalAspect / aspect;
+                    const newSize = viewSize * change;
+                    orthCamera.left = -aspect * newSize / 2;
+                    orthCamera.right = aspect * newSize  / 2;
+                    orthCamera.top = newSize / 2;
+                    orthCamera.bottom = -newSize / 2;
+                    orthCamera.updateProjectionMatrix();
+
+                    persCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+                    persCamera.updateProjectionMatrix();
+                }
+
+                for (const obj of objects) {
+                    obj.wirematerial.resolution.set(width, height);
+                }
+                requestRender();
+            }
+
+            // Use mouse double click to toggle the gui for the selected object
+            function onMouseDblClick(e){
+                let c = false;
+                if (cameraType == 'Orthographic') {
+                    c = orthCamera;
+                }
+                if (cameraType == 'Perspective') {
+                    c = persCamera;
+                }
+                if (!c) {
+                    return;
+                }
+
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(new THREE.Vector2(
+                    (e.clientX / canvas.clientWidth) * 2 - 1,
+                    -(e.clientY / canvas.clientHeight) * 2 + 1),
+                                        c);
+                const intersects = raycaster.intersectObjects(raycasterObj);
+
+                for (const i of intersects) {
+                    const m = i.object;
+                    if (!m.material.visible){continue};
+                    for (const obj of objects) {
+                        for (const face_uuid of obj.faces) {
+                            if (face_uuid == m.uuid) {
+                                obj.gui_link.show = false
+                                obj.wirematerial.visible = false
+                                for (const face of obj.faces) {
+                                    scene.getObjectByName(face).material.visible = false
+                                }
+                                requestRender();
+                                return
+                            }
+                        }
+                    }
+                }
+            }
+
+
+            function onMouseMove(e)  {
+                let c = false;
+                if (cameraType == 'Orthographic') {
+                    c = orthCamera;
+                }
+                if (cameraType == 'Perspective') {
+                    c = persCamera;
+                }
+                if (!c) {
+                    return;
+                }
+
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(new THREE.Vector2(
+                    (e.clientX / canvas.clientWidth) * 2 - 1,
+                    -(e.clientY / canvas.clientHeight) * 2 + 1),
+                                        c);
+                const intersects = raycaster.intersectObjects(raycasterObj);
+
+                let chosen = '';
+                for (const i of intersects) {
+                    const m = i.object.material;
+                    if ((m.opacity > 0) & m.visible) {
+                        if (m.emissive.getHex() == 0x000000) {
+                            m.emissive.setHex( 0x777777 );
+                            m.needsUpdate = true;
+                            requestRender();
+                        }
+                        chosen = i.object.name;
+                        break;
+                    }
+                }
+                for (const r of raycasterObj) {
+                    if (r.name == chosen) {
+                        continue;
+                    }
+                    if (r.material.emissive.getHex() != 0x000000) {
+                        r.material.emissive.setHex(0x000000);
+                        r.material.needsUpdate = true;
+                        requestRender();
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
