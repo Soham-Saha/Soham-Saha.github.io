@@ -1,4 +1,4 @@
-class Link {
+class LinkCard {
     name = "";
     target = "";
     desc = "";
@@ -11,20 +11,50 @@ class Link {
     }
 }
 
-function add_to(links, target){
-    links.forEach(link => {
-        target.innerHTML +=
-            `<div class="linkCard">
-                    <a class="linkName" href="${link.target}">
-                        ${link.name}
+class Link {
+    name = "";
+    target = "";
+    constructor(name, target, desc, date) {
+        this.name = name;
+        this.target = target;
+    }
+}
+
+function linkCardToCard(linkCard){
+    return `<div class="linkCard">
+                    <a class="linkName" href="${linkCard.target}">
+                        ${linkCard.name}
                     </a>
                     ${
-                        link.date || link.desc ?
+                        linkCard.date || linkCard.desc ?
                         `<p class="linkDesc">
-                            ${(link.date ? `${link.date}\n<br>` : ``)}
-                            ${(link.desc ? link.desc : ``)}
+                            ${(linkCard.date ? `${linkCard.date}\n<br>` : ``)}
+                            ${(linkCard.desc ? linkCard.desc : ``)}
                         </p>` : ``
                     }
-            </div>`;
+            </div>`
+}
+
+function listOfLinksToCard(title, linkList){
+    list = ""
+    linkList.forEach(link => {
+        list +=`<li><a class="listLink" href="${link.target}"> ${link.name} </a></li>`;
     });
+    return `<div class ="card">
+                ${
+                    title ?
+                    `<div class="linkName">
+                        ${title}
+                    </div>` : ``
+                }
+                <ol>${list}</ol>
+            </div>`
+}
+
+function addCardToCardSet(card, target){
+    target.innerHTML += card
+}
+
+function addCardsToCardSet(cards, target){
+    cards.forEach(card => target.innerHTML += card)
 }

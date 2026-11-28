@@ -84,3 +84,8 @@ a{
     color: var(--c5);
     line-height: 25px;
 }
+
+.listLink{
+    text-decoration: none;
+    color: hsl(9, 59%, 60%);
+}
