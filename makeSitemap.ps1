@@ -3,8 +3,30 @@ $BaseUrl = "https://soham-saha.github.io"
 $Root = (Get-Location).Path.TrimEnd('\', '/')
 
 $Extensions = @(".html", ".htm", ".pdf", ".tex", ".txt", ".csv")
+
+# Paths to exclude, relative to $Root.
+# Wildcards (*) are supported.
+$ExcludedPaths = @(
+    "books/*"
+)
+
 $Files = Get-ChildItem -Path $Root -File -Recurse |
-    Where-Object { $_.Extension -in $Extensions }
+    Where-Object {
+        $Relative = $_.FullName.Substring(
+            $Root.Length
+        ).TrimStart('\', '/').Replace('\', '/')
+
+        $Excluded = $false
+
+        foreach ($Pattern in $ExcludedPaths) {
+            if ($Relative -like $Pattern) {
+                $Excluded = $true
+                break
+            }
+        }
+
+        ($_.Extension -in $Extensions) -and (-not $Excluded)
+    }
 
 $Settings = [System.Xml.XmlWriterSettings]::new()
 $Settings.Indent = $true
