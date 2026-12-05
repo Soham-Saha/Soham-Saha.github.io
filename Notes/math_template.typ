@@ -36,7 +36,6 @@
 
 
 #let note(body) = text(fill:green,body)
-
 #let pnote(body) = text(fill:purple, body)
 
 #let try = text(fill:red, "Try again later.")
@@ -48,7 +47,6 @@
 #let lm =  $lambda$
 
 #let dsum = $plus.o$
-
 #let ldsum = $plus.o.big$
 
 #let inprod(u,v) = $lr(chevron.l #u, #v chevron.r)$
@@ -59,7 +57,7 @@
 
 #let notebox(body)=block(width:100%,fill: luma(230),inset: 8pt,radius: 4pt,body)
 
-#let obj = $"obj"$
+#let obj = "obj"
 
 #let bin(a,b) = math.binom(a,b)
 
@@ -76,9 +74,10 @@
 #let prod = math.product
 
 #let tensor = math.times.o
-#let Hom = $"Hom"$
-#let sgn = $"sgn"$
+#let sgn = "sgn"
 #let Lm = $Lambda$
+
+#let int = math.integral
 
 
 #let start(
@@ -107,10 +106,24 @@
   body
 }
 
-// In main:
+
+// FOR HEADING IN THE SAME PAGE
 // #import "template.typ" : *
 
 // #show : start.with(
 //   title   : [],
 //   author  : "Soham Saha",
 // )
+//
+// SEPARATE PAGE HEADING:
+// #import "template.typ" : *
+// #set math.mat(delim: "[")
+// #show link: underline
+// #set par(justify: true)
+// 
+// #align(center+horizon)[
+//   #text(size:17pt)[
+//     
+//   ]\ \
+//   #text(size:14pt)[Soham Saha]
+// ]
