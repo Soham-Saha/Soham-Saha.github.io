@@ -1,7 +1,7 @@
 #import "../math_template.typ" : *
 
 #show : start.with(
-  title   : "Understanding the Implicit function theorem",
+  title   : "Implicit and inverse function theorems",
   author  : "Soham Saha"
 )
 
@@ -91,7 +91,7 @@ A cleaner formulation, with a few added details would be:
   
   Given an open set $A subset.eq RR^(n+m)$, a $C^1$ function $f: A->RR^m$, points $a in RR^n, b in RR^m$ such that $f(a,b)=0$, and the partial Jacobian $D_y f(a,b)$ invertible, there exist open sets $U in.rev a,V in.rev b$ (with $U times V subset.eq A$) and a $C^1$ function $g :U->V$ such that $ {(x,y) in U times V : f(x,y)=0}={(x,g(x)):x in U} $
 
-  Moreover, $g$ satisfies $ forall x in U, D g(x)=-(D_y f (x,g(x)))^(-1) compose D_x f(x,g(x)) $
+  Moreover, $g$ satisfies $ forall x in U, D g(x)=-(D_y f (x,g(x)))^(-1) compose D_x f(x,g(x)), \ "which is exactly equivalent to saying" \ forall x in U, D (f compose h)(x)=0, "where" h(x)=(x,g(x)) in U times V. $
 
   #notebox[
     Therefore, given $m$ constraints on the $n+m$ variables $x_1,...,x_n,y_1,...,y_m$, $g$ locally solves for $y$ in terms of $x$ around $x=a,y=b$.
